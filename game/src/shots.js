@@ -1,0 +1,4 @@
+import {MISSIONS} from './config.js';
+import {createMission} from './missions.js';
+import {freshFlight} from './physics.js';
+export function stageShot(name){const index=name==='landing'?2:name==='cockpit'?1:0,mission=createMission(index);let s=freshFlight(mission.definition);if(name==='cover'){s={...s,x:850,y:207,z:-2100,heading:0,roll:.314,pitch:.035,speed:110.5,vs:0,throttle:.76,fuel:84,hull:100};mission.targets[2]={...mission.targets[2],x:930,y:225,z:-740};mission.targets[3]={...mission.targets[3],x:1250,y:265,z:260};mission.next=2;}else if(name==='cockpit'){s={...s,x:0,y:1890,z:600,heading:0,roll:-.22,pitch:.04,speed:102,vs:0,throttle:.7,fuel:72,hull:100};mission.targets[0]={...mission.targets[0],x:520,y:2040,z:2400};mission.next=0;}else if(name==='landing'){s={...s,x:18,y:58,z:-1700,heading:0,roll:0,pitch:-.02,speed:60.7,vs:-.6,throttle:.52,gear:true,flaps:1,fuel:68,hull:100};}mission._choices=MISSIONS;return {mission,flight:s};}

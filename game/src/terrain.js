@@ -1,0 +1,7 @@
+import {AIRFIELD} from './config.js';
+export function height(x,z){const island=Math.exp(-((x/5200)**2+((z-1000)/5700)**2));const coast=Math.max(0,1-Math.abs(x)/8200);let h=60+island*170+coast*(Math.sin(x*.0011+z*.0007)*85+Math.cos(z*.0014-x*.0005)*48);const canyon=Math.exp(-(((x-1800)/1300)**2))*Math.exp(-(((z-1600)/6500)**2));h+=canyon*(420+150*Math.sin(z*.001));h-=Math.exp(-(((x-riverCenter(z))/280)**2))*112;const peaks=Math.max(0,Math.sin(x*.0008)*Math.cos(z*.00065));h+=Math.pow(peaks,5)*1100*island;if(Math.abs(x)<180&&Math.abs(z)<1100)h=3;return h;}
+export function riverCenter(z){return 1100+Math.sin(z*.00115)*620+Math.sin(z*.00038)*900;}
+export function river(x,z){const center=riverCenter(z);return Math.abs(x-center)<100+Math.sin(z*.002)*25;}
+export function biome(x,z){const elevation=height(x,z),slope=Math.hypot(height(x+80,z)-elevation,height(x,z+80)-elevation)/80;if(river(x,z))return 'river';if(elevation>1150)return 'alpine';if(elevation>700&&slope>.4)return 'sandstone';if(elevation>300)return 'olive';return 'coastal';}
+export function makeTargets(mission){if(mission.id==='canyon')return Array.from({length:8},(_,i)=>({x:1800+Math.sin(i*.82)*520,y:600+(i%3)*125,z:3600-i*770,type:'ring',label:`GATE ${String(i+1).padStart(2,'0')}`}));if(mission.id==='storm')return [-1,1,-1,1].map((s,i)=>({x:s*(2500+i*300),y:1500+i*135,z:2600-i*1450,type:'beacon',label:`BEACON 0${i+1}`}));return [];}
+export {AIRFIELD};

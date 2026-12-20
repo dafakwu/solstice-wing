@@ -1,0 +1,3 @@
+export function createCamera(){return {x:0,y:0,z:0,yaw:0,pitch:0,cockpit:false};}
+export function follow(c,s,dt){const back=c.cockpit?0:430;const tx=s.x-Math.sin(s.heading)*back,ty=s.y+(c.cockpit?28:150),tz=s.z-Math.cos(s.heading)*back-120;c.x+=(tx-c.x)*Math.min(1,dt*3.5);c.y+=(ty-c.y)*Math.min(1,dt*3);c.z+=(tz-c.z)*Math.min(1,dt*3.5);c.yaw+=(s.heading-c.yaw)*Math.min(1,dt*4);c.pitch+=(s.pitch-c.pitch)*Math.min(1,dt*4);}
+export function project(c,p,w,h){const dx=p.x-c.x,dz=p.z-c.z,co=Math.cos(c.yaw),si=Math.sin(c.yaw);const x=dx*co-dz*si,y=p.y-c.y,z=dx*si+dz*co;if(z<24)return null;const f=h*.82;return {x:w/2+x*f/z,y:h*.52-(y*Math.cos(c.pitch)-z*Math.sin(c.pitch))*f/z,z};}
